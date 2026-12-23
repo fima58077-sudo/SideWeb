@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Side Web</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:white;
+ font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ padding:22px 18px 40px;
+}
+header{display:flex;align-items:center;gap:12px;margin:12px 0 35px}
+.logo{
+ width:48px;height:48px;border-radius:15px;
+ background:#3478f6;display:grid;place-items:center;
+ font-size:26px;font-weight:bold
+}
+h1{font-size:23px;margin:0}
+.sub{color:#929db2;font-size:12px;margin-top:4px}
+h2{font-size:25px;margin-bottom:8px}
+p{color:#929db2;font-size:14px;line-height:1.5}
+.card{
+ background:#1b2435;border:1px solid #29364c;
+ border-radius:20px;padding:18px;margin:16px 0
+}
+button,.upload{
+ border:0;border-radius:14px;padding:15px;
+ background:#3478f6;color:white;font-size:15px;
+ font-weight:600;width:100%;display:block;text-align:center;
+}
+.upload{background:#29364c;margin-top:12px}
+input{display:none}
+.app{
+ display:flex;align-items:center;gap:13px;
+ padding:14px 0;border-bottom:1px solid #344054
+}
+.app:last-child{border:0}
+.appicon{
+ width:47px;height:47px;border-radius:14px;
+ background:#303e58;display:grid;place-items:center;
+ font-size:23px
+}
+.appinfo{flex:1}
+.appinfo b{font-size:15px}
+.appinfo small{display:block;color:#929db2;margin-top:5px}
+.install{
+ width:auto;padding:9px 16px;border-radius:11px;
+ background:#3478f6
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#151e2e;padding:15px;
+ display:flex;justify-content:space-around;
+ color:#aab6cb;font-size:12px;
+}
+nav span{text-align:center}
+nav b{display:block;font-size:19px;margin-bottom:4px}
+#filename{font-size:13px;color:#aab6cb;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">S</div>
+ <div>
+  <h1>Side Web</h1>
+  <div class="sub">IPA INSTALLER • WEB EDITION</div>
+ </div>
+</header>
+
+<h2>Привет! 👋</h2>
+<p>Твой центр приложений для iOS. Выбирай IPA и используй совместимый механизм установки.</p>
+
+<div class="card">
+ <h3>📦 Установка IPA</h3>
+ <p>Выбери IPA-файл из приложения «Файлы».</p>
+ <label class="upload" for="ipa">Выбрать IPA-файл</label>
+ <input id="ipa" type="file" accept=".ipa,application/octet-stream">
+ <div id="filename">Файл не выбран</div>
+ <button style="margin-top:15px" onclick="installIPA()">Установить</button>
+ <p id="status"></p>
+</div>
+
+<div class="card">
+ <h3>Приложения</h3>
+ <div class="app">
+  <div class="appicon">🦊</div>
+  <div class="appinfo"><b>Firefox</b><small>Браузер</small></div>
+  <button class="install" onclick="searchApp('Firefox IPA')">Найти</button>
+ </div>
+ <div class="app">
+  <div class="appicon">🎵</div>
+  <div class="appinfo"><b>Music Player</b><small>Музыка</small></div>
+  <button class="install" onclick="searchApp('Music Player IPA')">Найти</button>
+ </div>
+ <div class="app">
+  <div class="appicon">📁</div>
+  <div class="appinfo"><b>File Manager</b><small>Файлы</small></div>
+  <button class="install" onclick="searchApp('File Manager IPA')">Найти</button>
+ </div>
+</div>
+
+<div class="card">
+ <h3>⚙️ Настройки</h3>
+ <p>Side Web 1.0</p>
+ <p>iOS 15+ • Safari</p>
+ <button onclick="addHome()">Как добавить на экран «Домой»</button>
+</div>
+
+<nav>
+ <span><b>⌂</b>Главная</span>
+ <span><b>▦</b>Приложения</span>
+ <span><b>⚙</b>Настройки</span>
+</nav>
+
+<script>
+const ipa=document.getElementById('ipa');
+const status=document.getElementById('status');
+
+ipa.addEventListener('change',()=>{
+ const f=ipa.files[0];
+ document.getElementById('filename').textContent=
+ f ? f.name : 'Файл не выбран';
+ status.textContent='';
+});
+
+function installIPA(){
+ const f=ipa.files[0];
+ if(!f){
+  status.textContent='Сначала выбери IPA-файл.';
+  return;
+ }
+ status.textContent=
+ 'Файл выбран: '+f.name+
+ '. Для установки открой совместимый подписывающий установщик.';
+}
+
+function searchApp(name){
+ window.open('https://www.google.com/search?q='+encodeURIComponent(name),'_blank');
+}
+
+function addHome(){
+ alert('Нажми «Поделиться» в Safari → «На экран Домой» → Добавить.');
+}
+</script>
+</body>
+</html>
