@@ -3,63 +3,102 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#101522">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Side Web">
 <title>Side Web</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101522;color:white;
- font-family:-apple-system,BlinkMacSystemFont,sans-serif;
- padding:22px 18px 40px;
+ margin:0;min-height:100vh;padding:20px 17px 120px;
+ color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ background:
+ radial-gradient(ellipse at 10% 0%,#405b9c 0,transparent 45%),
+ linear-gradient(145deg,#101522,#18233a);
 }
-header{display:flex;align-items:center;gap:12px;margin:12px 0 35px}
+.glass{
+ background:rgba(255,255,255,.085);
+ border:1px solid rgba(255,255,255,.16);
+ backdrop-filter:blur(28px);
+ -webkit-backdrop-filter:blur(28px);
+ box-shadow:inset 0 1px #ffffff20,0 12px 35px #0002;
+ border-radius:24px;
+}
+header{display:flex;align-items:center;gap:12px;margin:12px 0 34px}
 .logo{
- width:48px;height:48px;border-radius:15px;
- background:#3478f6;display:grid;place-items:center;
- font-size:26px;font-weight:bold
+ width:49px;height:49px;border-radius:17px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#8abaff,#3569d9);
+ font-size:27px;font-weight:800;
+ box-shadow:0 5px 25px #3478f666
 }
 h1{font-size:23px;margin:0}
-.sub{color:#929db2;font-size:12px;margin-top:4px}
-h2{font-size:25px;margin-bottom:8px}
-p{color:#929db2;font-size:14px;line-height:1.5}
-.card{
- background:#1b2435;border:1px solid #29364c;
- border-radius:20px;padding:18px;margin:16px 0
+h2{font-size:29px;margin:0 0 8px}
+h3{margin:0 0 12px}
+p,.muted{color:#b4c0d5;font-size:13px;line-height:1.5}
+.card{padding:18px;margin:15px 0}
+.page{display:none;animation:pageIn .4s ease}
+.page.active{display:block}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(12px) scale(.99)}
+ to{opacity:1;transform:translateY(0) scale(1)}
 }
-button,.upload{
- border:0;border-radius:14px;padding:15px;
- background:#3478f6;color:white;font-size:15px;
- font-weight:600;width:100%;display:block;text-align:center;
+button,.btn{
+ border:1px solid #ffffff24;border-radius:15px;
+ padding:14px 17px;background:linear-gradient(135deg,#5591ff,#3470e5);
+ color:white;font-weight:650;font-size:14px;
+ display:block;text-align:center;width:100%;cursor:pointer;
 }
-.upload{background:#29364c;margin-top:12px}
-input{display:none}
+.secondary{background:#ffffff12}
+input[type=file]{display:none}
 .app{
  display:flex;align-items:center;gap:13px;
- padding:14px 0;border-bottom:1px solid #344054
+ padding:14px 0;border-bottom:1px solid #ffffff18;
 }
 .app:last-child{border:0}
 .appicon{
- width:47px;height:47px;border-radius:14px;
- background:#303e58;display:grid;place-items:center;
- font-size:23px
+ width:47px;height:47px;border-radius:15px;
+ background:#ffffff17;display:grid;place-items:center;
+ font-size:22px;flex-shrink:0;
 }
-.appinfo{flex:1}
-.appinfo b{font-size:15px}
-.appinfo small{display:block;color:#929db2;margin-top:5px}
-.install{
- width:auto;padding:9px 16px;border-radius:11px;
- background:#3478f6
-}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:14px;overflow-wrap:anywhere}
+.info small{color:#b4c0d5;font-size:11px}
+.action{width:auto;padding:10px 14px;white-space:nowrap}
+#status{overflow-wrap:anywhere}
 nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#151e2e;padding:15px;
- display:flex;justify-content:space-around;
- color:#aab6cb;font-size:12px;
+ position:fixed;z-index:10;bottom:15px;left:15px;right:15px;
+ height:72px;border-radius:25px;
+ display:flex;align-items:center;justify-content:space-around;
+ padding:6px;
+ background:rgba(32,45,68,.78);
+ border:1px solid #ffffff27;
+ backdrop-filter:blur(35px);
+ -webkit-backdrop-filter:blur(35px);
+ box-shadow:0 12px 40px #0005;
+ animation:navFly .8s cubic-bezier(.2,.9,.3,1.3);
 }
-nav span{text-align:center}
-nav b{display:block;font-size:19px;margin-bottom:4px}
-#filename{font-size:13px;color:#aab6cb;margin-top:12px}
+@keyframes navFly{
+ from{transform:translateY(130px) scale(.8);opacity:0}
+ to{transform:translateY(0) scale(1);opacity:1}
+}
+nav button{
+ position:relative;overflow:hidden;
+ width:25%;height:57px;background:transparent;
+ border:0;border-radius:18px;color:#aab8cf;
+ padding:5px;font-size:10px;
+ transition:transform .35s cubic-bezier(.2,1.5,.4,1),color .2s;
+}
+nav button span{display:block;font-size:21px;margin-bottom:3px}
+nav button.active{
+ color:white;background:#ffffff19;
+ transform:translateY(-7px) scale(1.06);
+ box-shadow:0 4px 16px #0002;
+}
+nav button:active{transform:scale(.88)}
+.section-title{font-size:19px;margin:25px 0 12px}
 </style>
 </head>
 <body>
@@ -68,84 +107,174 @@ nav b{display:block;font-size:19px;margin-bottom:4px}
  <div class="logo">S</div>
  <div>
   <h1>Side Web</h1>
-  <div class="sub">IPA INSTALLER • WEB EDITION</div>
+  <div class="muted">IPA CENTER · WEB EDITION</div>
  </div>
 </header>
 
-<h2>Привет! 👋</h2>
-<p>Твой центр приложений для iOS. Выбирай IPA и используй совместимый механизм установки.</p>
+<section id="home" class="page active">
+ <h2>Привет! 👋</h2>
+ <p>Твоя библиотека приложений.</p>
 
-<div class="card">
- <h3>📦 Установка IPA</h3>
- <p>Выбери IPA-файл из приложения «Файлы».</p>
- <label class="upload" for="ipa">Выбрать IPA-файл</label>
- <input id="ipa" type="file" accept=".ipa,application/octet-stream">
- <div id="filename">Файл не выбран</div>
- <button style="margin-top:15px" onclick="installIPA()">Установить</button>
- <p id="status"></p>
-</div>
+ <div class="glass card">
+  <h3>Side Web Library</h3>
+  <p>Приложения автоматически загружаются из твоего GitHub.</p>
+  <button onclick="loadApps()">↻ Обновить библиотеку</button>
+  <p id="status">Подключение к репозиторию...</p>
+ </div>
 
-<div class="card">
- <h3>Приложения</h3>
- <div class="app">
-  <div class="appicon">🦊</div>
-  <div class="appinfo"><b>Firefox</b><small>Браузер</small></div>
-  <button class="install" onclick="searchApp('Firefox IPA')">Найти</button>
+ <div class="section-title">Последние приложения</div>
+ <div class="glass card" id="latest">
+  <p>Загрузка...</p>
  </div>
- <div class="app">
-  <div class="appicon">🎵</div>
-  <div class="appinfo"><b>Music Player</b><small>Музыка</small></div>
-  <button class="install" onclick="searchApp('Music Player IPA')">Найти</button>
- </div>
- <div class="app">
-  <div class="appicon">📁</div>
-  <div class="appinfo"><b>File Manager</b><small>Файлы</small></div>
-  <button class="install" onclick="searchApp('File Manager IPA')">Найти</button>
- </div>
-</div>
+</section>
 
-<div class="card">
- <h3>⚙️ Настройки</h3>
- <p>Side Web 1.0</p>
- <p>iOS 15+ • Safari</p>
- <button onclick="addHome()">Как добавить на экран «Домой»</button>
-</div>
+<section id="apps" class="page">
+ <h2>Приложения</h2>
+ <p>Все IPA из папки ipas твоего репозитория.</p>
+ <div class="glass card">
+  <div class="app">
+   <div class="appicon">📦</div>
+   <div class="info"><b>GitHub IPAs</b><small>fima58077-sudo / SideWeb</small></div>
+   <button class="action" onclick="loadApps()">Обновить</button>
+  </div>
+ </div>
+ <div id="catalog" class="glass card">
+  <p>Загрузка каталога...</p>
+ </div>
+</section>
+
+<section id="cert" class="page">
+ <h2>Sources</h2>
+ <p>Внешние источники приложений.</p>
+ <div class="glass card">
+  <div class="app">
+   <div class="appicon">🌐</div>
+   <div class="info"><b>AppleJR</b><small>Внешний источник</small></div>
+  </div>
+  <button onclick="window.open('https://applejr.com/','_blank')">Открыть AppleJR</button>
+ </div>
+ <div class="glass card">
+  <b>GitHub Repository</b>
+  <p>Твоя собственная библиотека IPA.</p>
+  <button class="secondary" onclick="window.open('https://github.com/fima58077-sudo/SideWeb/tree/main/ipas','_blank')">Открыть папку IPAs</button>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h2>Настройки</h2>
+ <div class="glass card">
+  <b>Side Web 2.0</b>
+  <p>Liquid Glass interface</p>
+  <p>GitHub automatic library</p>
+  <p>iOS 15+</p>
+ </div>
+ <div class="glass card">
+  <b>Добавить на экран Домой</b>
+  <p>Safari → Поделиться → На экран «Домой» → Добавить.</p>
+ </div>
+ <div class="glass card">
+  <b>Репозиторий</b>
+  <p>fima58077-sudo/SideWeb</p>
+  <button class="secondary" onclick="window.open('https://github.com/fima58077-sudo/SideWeb','_blank')">GitHub</button>
+ </div>
+</section>
 
 <nav>
- <span><b>⌂</b>Главная</span>
- <span><b>▦</b>Приложения</span>
- <span><b>⚙</b>Настройки</span>
+ <button class="active" data-page="home"><span>⌂</span>Главная</button>
+ <button data-page="apps"><span>▦</span>Приложения</button>
+ <button data-page="cert"><span>◈</span>Sources</button>
+ <button data-page="settings"><span>⚙</span>Настройки</button>
 </nav>
 
 <script>
-const ipa=document.getElementById('ipa');
-const status=document.getElementById('status');
+const API="https://api.github.com/repos/fima58077-sudo/SideWeb/contents/ipas";
+const catalog=document.getElementById("catalog");
+const latest=document.getElementById("latest");
+let apps=[];
 
-ipa.addEventListener('change',()=>{
- const f=ipa.files[0];
- document.getElementById('filename').textContent=
- f ? f.name : 'Файл не выбран';
- status.textContent='';
-});
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
 
-function installIPA(){
- const f=ipa.files[0];
- if(!f){
-  status.textContent='Сначала выбери IPA-файл.';
+function appCard(f){
+ const name=escapeHTML(f.name);
+ const size=(f.size/1048576).toFixed(1);
+ return `<div class="app">
+  <div class="appicon">📱</div>
+  <div class="info">
+   <b>${name}</b>
+   <small>${size} MB · IPA</small>
+  </div>
+  <button class="action" onclick="downloadIPA('${encodeURIComponent(f.name)}')">Скачать</button>
+ </div>`;
+}
+
+async function loadApps(){
+ catalog.innerHTML="<p>Обновляем библиотеку...</p>";
+ latest.innerHTML="<p>Загрузка...</p>";
+ document.getElementById("status").textContent="Получаем список из GitHub...";
+ try{
+  const response=await fetch(API+"?t="+Date.now(),{
+   headers:{Accept:"application/vnd.github+json"}
+  });
+  if(!response.ok){
+   if(response.status===404)
+    throw Error("Папка ipas пока не найдена. Создай её и добавь IPA.");
+   if(response.status===403)
+    throw Error("GitHub ограничил запросы. Попробуй позже.");
+   throw Error("GitHub ответил: "+response.status);
+  }
+  const data=await response.json();
+  apps=data.filter(x=>x.type==="file"&&x.name.toLowerCase().endsWith(".ipa"));
+  apps.sort((a,b)=>a.name.localeCompare(b.name));
+  if(!apps.length){
+   catalog.innerHTML="<p>В папке ipas пока нет IPA.</p>";
+   latest.innerHTML="<p>Пока нет приложений.</p>";
+  }else{
+   catalog.innerHTML=apps.map(appCard).join("");
+   latest.innerHTML=apps.slice(0,3).map(appCard).join("");
+  }
+  document.getElementById("status").textContent=
+   "Найдено приложений: "+apps.length+" · GitHub";
+ }catch(e){
+  catalog.innerHTML="<p>"+escapeHTML(e.message)+"</p>";
+  latest.innerHTML="<p>Не удалось загрузить каталог.</p>";
+  document.getElementById("status").textContent=e.message;
+ }
+}
+
+function downloadIPA(encodedName){
+ const name=decodeURIComponent(encodedName);
+ const file=apps.find(x=>x.name===name);
+ if(!file)return;
+ if(!file.download_url){
+  alert("Ссылка на файл недоступна.");
   return;
  }
- status.textContent=
- 'Файл выбран: '+f.name+
- '. Для установки открой совместимый подписывающий установщик.';
+ const a=document.createElement("a");
+ a.href=file.download_url;
+ a.download=file.name;
+ a.target="_blank";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
 }
 
-function searchApp(name){
- window.open('https://www.google.com/search?q='+encodeURIComponent(name),'_blank');
+function showPage(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(x=>{
+  x.classList.toggle("active",x.dataset.page===id);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+document.querySelectorAll("nav button").forEach(b=>{
+ b.onclick=()=>showPage(b.dataset.page);
+});
 
-function addHome(){
- alert('Нажми «Поделиться» в Safari → «На экран Домой» → Добавить.');
-}
+loadApps();
 </script>
 </body>
 </html>
